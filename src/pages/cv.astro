@@ -200,21 +200,24 @@ const publications = [
     title: 'PCA feature extraction for change detection in multidimensional unlabeled data',
     authors: 'LI Kuncheva, WJ Faithfull',
     venue: 'IEEE Transactions on Neural Networks and Learning Systems 25 (1), 69-80',
-    citations: 274,
+    citations: 295,
+    scholarCitesId: '11417251834495808566',
     year: 2013,
   },
   {
     title: 'Combining Univariate Approaches for Ensemble Change Detection in Multivariate Data',
     authors: 'WJ Faithfull, JJ Rodríguez, LI Kuncheva',
     venue: 'Information Fusion',
-    citations: 47,
+    citations: 51,
+    scholarCitesId: '5057621003771631943',
     year: 2019,
   },
   {
     title: 'PCA feature extraction for change detection in multidimensional unlabelled streaming data',
     authors: 'LI Kuncheva, WJ Faithfull',
     venue: 'Proceedings of the 21st International Conference on Pattern Recognition',
-    citations: 19,
+    citations: 21,
+    scholarCitesId: '7182484035528343265',
     year: 2012,
   },
   {
@@ -222,6 +225,7 @@ const publications = [
     authors: 'FCB Williams, WJ Faithfull, JC Roberts',
     venue: '2012 IEEE Conference on Visual Analytics Science and Technology (VAST)',
     citations: 7,
+    scholarCitesId: '17600041857879879593,12573411825350256602',
     year: 2012,
   },
   {
@@ -229,6 +233,7 @@ const publications = [
     authors: 'WJ Faithfull, LI Kuncheva',
     venue: 'Joint IAPR International Workshops on Statistical Techniques in Pattern Recognition',
     citations: 4,
+    scholarCitesId: '16577022572202747344',
     year: 2014,
   },
   {
@@ -236,13 +241,15 @@ const publications = [
     authors: 'WJ Faithfull',
     venue: 'Bangor University (PhD Thesis)',
     citations: 3,
+    scholarCitesId: '10258603085012095402',
     year: 2018,
   },
   {
     title: 'A Middleware to Link Lego Mindstorms Robots with 4th Generation Language Software NetLogo',
     authors: 'SK Aslam, WJ Faithfull, WJ Teahan',
     venue: 'Artificial Intelligence XXXV: 38th SGAI International Conference',
-    citations: 1,
+    citations: 2,
+    scholarCitesId: '13919737034305589099',
     year: 2018,
   },
 ];
@@ -351,7 +358,9 @@ const awards = [
             </div>
             <p class="text-sm text-[var(--color-text-muted)]">{pub.authors}</p>
             <p class="text-sm text-[var(--color-text-muted)]">{pub.venue}</p>
-            <p class="text-xs font-mono text-[var(--color-text-muted)] mt-1">Cited by {pub.citations}</p>
+            <p class="text-xs font-mono text-[var(--color-text-muted)] mt-1">
+              <a href={`https://scholar.google.com/scholar?hl=en&cites=${pub.scholarCitesId}`} class="hover:text-[var(--color-accent)] transition-colors underline underline-offset-4">Cited by {pub.citations}</a>
+            </p>
           </div>
         ))}
       </div>
