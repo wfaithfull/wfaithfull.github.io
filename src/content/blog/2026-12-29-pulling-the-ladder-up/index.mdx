@@ -1,0 +1,76 @@
+---
+title: "They're pulling the ladder up"
+date: 2026-12-29
+draft: true
+tags:
+  - ai
+  - sovereignty
+description: "The UK needs to be at the table before frontier AI development gets locked down."
+---
+
+![Cartoon in the style of an 1805 etching: Donald Trump and Xi Jinping carve up a globe-shaped plum pudding while Andy Burnham stands behind them holding an empty plate](carving-up-the-pudding.jpg)
+
+*With apologies to [Gillray (1805)](https://en.wikipedia.org/wiki/The_Plumb-pudding_in_Danger) and [Illingworth (1967)](https://www.library.wales/discover-learn/digital-exhibitions/illingworth/illingworth-cartoon-galleries/cold-war). Generated with AI, obviously.*
+
+Just before Christmas Anthropic released Opus 5.6, and it [blocks research on pretraining LLMs](https://www.anthropic.com/news/claude-opus-5-6), at any model size. Ask it for help with that and you get handed over to an older model. Their internal models don't have that restriction. When they [announced the change](https://www.anthropic.com/news/expanding-safeguards-ai-research) they also came out in favour of laws that would let governments block training runs.
+
+I'm certain this is a cynical attempt to protect their market share. They'd say it's about safety, and you may believe them, but it doesn't really matter for what I want to say here, which is that the UK needs to be at the table before this gets locked down and at the moment we aren't. (Yes, I used Claude to help draft this post. I'm aware of the irony.)
+
+It matters because of what we're handing over in the meantime. Our chat transcripts are an incredibly deep insight into how we think and what we're working on, on a completely different level to the SaaS tracking that got everyone worked up enough to write GDPR. We're outsourcing our very mind and soul to the United States, or to China.
+
+## Echoes of 1967
+
+The parallel I keep coming back to is nuclear weapons and the permanent members of the UN Security Council. The Non-Proliferation Treaty recognises five nuclear states, the ones that had tested a bomb before the start of 1967, and they're the same five that have the permanent seats. Everyone else was asked to sign up to not having them.
+
+That same summer Leslie Illingworth redrew Gillray's old cartoon of Pitt and Napoleon carving up the world, with Lyndon Johnson and Kosygin holding the knives. In 1805 we were one of the two doing the carving. In 1967 we at least had the bomb. I'm not sure what we've got this time, hence the plate.
+
+The top labs are already using their models to do AI research and improve the next model, and yes, that probably is dangerous, as nuclear weapons are. But they're doing it anyway, and I think they will accelerate out of sight. Then there's a very real risk of a freeze on development, as there was with nuclear testing, which locks everyone else out. If we haven't got anything of our own by then we'll be a second class participant in that conversation.
+
+## We've already been cut off once
+
+If that sounds a bit abstract, look at cyber security. AI can find and exploit vulnerabilities incredibly quickly, and the NCSC say they've seen [a marked rise in AI-assisted attacks](https://ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks) since September. You need that same speed to defend yourself, which means you need access to models that are at least as good as whatever is attacking you.
+
+That access isn't ours to rely on. In June the US government ordered Anthropic to [cut off every foreign national](https://www.techtarget.com/news/Anthropic-models-foreign-national-ban-exposes-AI-dependency-risks/846490/) from Mythos 5 and Fable 5, their most capable models, and Anthropic ended up switching them off for everyone. It was lifted within a few weeks, but there was nothing anyone in the UK could have done about it if it hadn't been. Then in September Anthropic [reportedly didn't give our own AI Security Institute](https://www.itpro.com/technology/artificial-intelligence/anthropic-reportedly-withholds-access-to-mythos-5-1-from-uk-safety-testing-body) early access to the next version, when they always had before.
+
+Even the models we can all use block most cyber work by default. You can [apply to have that relaxed](https://support.claude.com/en/articles/14604842-cyber-verification-program) for defensive work, but if you want to do penetration testing you need to be an organisation on an Enterprise or API plan, and Anthropic decide whether you get in. I can see why they don't want to hand that to just anyone, but it means a US company is deciding who in Britain gets to defend themselves properly.
+
+## So what can we actually do about it?
+
+No one except the US and China has the compute to compete on pretraining at the frontier, so British companies are going to have to box clever. The obvious way to do that is to piggyback off open weights, skip the pretraining investment and try to make advances from there. [Weight Space Labs](https://x.com/WeightSpaceLabs/status/2130286280332505465) in Switzerland have just trained a model on the weights of 50,000 open models, which is partly a bet that there's enough already out there to work with.
+
+I don't know if that's enough. Someone in an AI chat group asked the other day whether the future of R&D would be supported more by closed or open weight models, and I said both, but that closed models are a long way ahead at the moment. The capability kind of hangs off what was achieved in the pretrain, and I'm not 100% convinced you can take a sub-par one and post train, RL and fine tune your way to the same quality as the frontier, although I hope I'm wrong. It's also likely that the big Chinese open weights models used quite a lot of distillation to get where they are, and the better the US labs get at preventing that, the more they'll pull ahead.
+
+But we can work out whether pretraining was worth it later. What we need to buy now is time.
+
+## Necessity is the mother of invention
+
+I actually think there's an opportunity in how much compute the big US and Chinese labs have. I know they're saturating it and would all say they need more, but they're working and thinking at a scale that just isn't relevant to most of the rest of the world. If you can solve a problem by adding another few thousand GPUs, you probably will, and you won't spend six months working out how to do it on a pile of old graphics cards.
+
+Somebody should be spending that six months. I'd like to see people here treat GPU bandwidth as the main constraint and design everything around it, making up the difference with RAM, disk, weights distributed across lots of machines and whatever else they can think of. There are already bits of this about. Two researchers recently got [a 188GB model running at 30 tokens a second](https://arxiv.org/abs/2612.15161) on a desktop machine with 128GB of memory, by reading the parts that didn't fit off the SSD just before they were needed. [Covenant-72B](https://arxiv.org/abs/2603.08163) was pretrained over the internet by people who could join and leave as they liked.
+
+The best example is DeepSeek. The chips they were able to buy had [less than half the normal bandwidth between GPUs](https://arxiv.org/abs/2505.09343), to comply with US export rules, so they designed their training around that and got a frontier-class model out of it. They still had 2,048 of them, which is more than most of us have in the garage, but it's the same way of thinking.
+
+[Cosine are training a British LLM](https://thenextweb.com/news/cosine-lumen-sovereign-uk-frontier-ai-model) on Isambard-AI with government GPU hours, and I really hope they pull it off. But it's a big ask of [a 30-person startup](https://cosine.sh/newsroom), whose founders come from software and startups and, as far as I can tell, hadn't worked on frontier AI before Cosine. I don't hold that against them, as their background is not dissimilar to mine, but [the model isn't due until early 2027](https://cosine.sh/lumen-sovereign), so we can't judge it yet, and we can't put all our eggs in one basket. Mistral are the best Europe has and they're still behind the best Chinese open weights. We need a lot more companies here trying this, and we need models of our own that are good enough to do AI research.
+
+I also think the window is pretty narrow. Google's Gemini 4 Neon doesn't currently seem to have the same restrictions, and long may that continue, but I suspect they'll end up doing the same thing in time.
+
+## Sources
+
+In the order they come up:
+
+- James Gillray, [The Plumb-pudding in Danger](https://en.wikipedia.org/wiki/The_Plumb-pudding_in_Danger), 1805 (Wikipedia)
+- Leslie Illingworth, [Full circle: Glassboro 1967, with apologies to Gillray, 1805](https://www.library.wales/discover-learn/digital-exhibitions/illingworth/illingworth-cartoon-galleries/cold-war), 27 June 1967 (National Library of Wales)
+- [Claude Opus 5.6](https://www.anthropic.com/news/claude-opus-5-6), Anthropic, 21 December 2026
+- Sam McCandlish, [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research), Anthropic, 18 December 2026
+- [Treaty on the Non-Proliferation of Nuclear Weapons](https://treaties.unoda.org/t/npt), 1968 (UN Treaties Database). The 1967 cut-off is in Article IX(3), [quoted in Hansard](https://api.parliament.uk/historic-hansard/written-answers/1981/mar/16/non-nuclear-weapon-states)
+- [Familiar weaknesses, exploited faster: defending against agentic cyber attacks](https://ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks), National Cyber Security Centre, 24 November 2026
+- Jim O'Donnell, [Anthropic models' foreign national ban exposes AI dependency risks](https://www.techtarget.com/news/Anthropic-models-foreign-national-ban-exposes-AI-dependency-risks/846490/), TechTarget, 30 June 2026
+- Ross Kelly, [Anthropic reportedly withholds access to Mythos 5.1 from UK safety testing body](https://www.itpro.com/technology/artificial-intelligence/anthropic-reportedly-withholds-access-to-mythos-5-1-from-uk-safety-testing-body), ITPro, 9 September 2026
+- [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program), Claude Help Center
+- Weight Space Labs, [Theta release announcement](https://x.com/WeightSpaceLabs/status/2130286280332505465), X, December 2026
+- Hiromu Nishiuchi and Tazro Ohta, [Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation](https://arxiv.org/abs/2612.15161), arXiv, 2026
+- Joel Lidin et al., [Covenant-72B: Pre-Training a 72B LLM with Trustless Peers Over-the-Internet](https://arxiv.org/abs/2603.08163), arXiv, 2026
+- Chenggang Zhao et al., [Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](https://arxiv.org/abs/2505.09343), arXiv, 2025
+- Ana Maria Constantin, [Britain's Cosine rallies BT, HSBC, and BAE to build a "sovereign" AI model and cut its reliance on US tech](https://thenextweb.com/news/cosine-lumen-sovereign-uk-frontier-ai-model), TNW, 8 June 2026
+- "Can a 30-person start-up build Britain's answer to OpenAI?", Financial Times, 11 August 2026, listed in the [Cosine newsroom](https://cosine.sh/newsroom)
+- [Lumen Sovereign](https://cosine.sh/lumen-sovereign), Cosine
